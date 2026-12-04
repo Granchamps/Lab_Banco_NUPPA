@@ -37,6 +37,10 @@ END;
 /
 @@03_views_materializadas.sql
 
+-- Garante que as MVs fiquem VALID/FRESH apos o DROP/CREATE
+ALTER MATERIALIZED VIEW MV_PRECOS_MENSAIS COMPILE;
+ALTER MATERIALIZED VIEW MV_PRECOS_ANUAIS COMPILE;
+
 PROMPT
 PROMPT ============================================================
 PROMPT 3) VALIDACAO DAS VIEWS E VIEWS MATERIALIZADAS

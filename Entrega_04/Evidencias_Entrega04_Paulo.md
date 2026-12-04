@@ -36,8 +36,8 @@
 
 | MV | Staleness | Refresh | Data/hora |
 |---|---|---|---|
-| `MV_PRECOS_MENSAIS` | FRESH | COMPLETE | 04/12/2026 18:01:07 |
-| `MV_PRECOS_ANUAIS` | FRESH | COMPLETE | 04/12/2026 18:01:11 |
+| `MV_PRECOS_MENSAIS` | FRESH / VALID | COMPLETE | 04/12/2026 18:24:18 |
+| `MV_PRECOS_ANUAIS` | FRESH / VALID | COMPLETE | 04/12/2026 18:24:22 |
 
 ---
 
@@ -114,4 +114,4 @@ No SQL Developer, conectado como `DW_NUPPA` em `localhost:1521/XEPDB1`:
 2. Execute como **Script** (`F5`).
 3. O script recria as views, recria/atualiza as views materializadas, valida as contagens e executa as seis consultas de `04.Consultas_Paulo.sql`.
 
-> Resultado da execução completa: **nenhum erro `ORA-`**. As sete consultas de validação/analíticas retornaram linhas (4, 7, 127, 7, 1.263, 4.218 e 4.560 registros).
+> Resultado da execução completa: **nenhum erro `ORA-`**. As consultas de validação/analíticas retornaram linhas (7 na validação; 4, 127, 7, 1.263, 4.218 e 4.560 nas seis consultas analíticas).
