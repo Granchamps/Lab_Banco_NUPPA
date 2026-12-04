@@ -58,7 +58,53 @@ concluíram com sucesso:
 As contagens coincidem exatamente com as validadas no banco (Entrega 04), confirmando que o
 Power BI lê os objetos do esquema `DW_NUPPA` em `XEPDB1`.
 
-## 4. Resultado
+## 4. Dashboard autoral — views materializadas (item 5A)
+
+Para a entrega individual foi criado o arquivo **`Entrega_05/Painel_NUPPA_Paulo.pbix`**, derivado do
+modelo do grupo (mesmas 7 tabelas do DW) e com uma página própria:
+
+> **Dashboard Paulo (Views Materializadas)** — primeira página do arquivo
+
+Visuais construídos **exclusivamente sobre as views materializadas**:
+
+| Visual | Objeto | Campo |
+|---|---|---|
+| Cartão — Cotações analisadas | `MV_PRECOS_MENSAIS` | `Sum(QTD_COTACOES)` |
+| Cartão — Preço médio (R$) | `MV_PRECOS_MENSAIS` | `Avg(PRECO_MEDIO_MES)` |
+| Cartão — Menor preço (R$) | `MV_PRECOS_MENSAIS` | `Min(MENOR_PRECO_MES)` |
+| Cartão — Maior preço (R$) | `MV_PRECOS_MENSAIS` | `Max(MAIOR_PRECO_MES)` |
+| Linha — Preço médio mensal | `MV_PRECOS_MENSAIS` | `MES_LEVANTAMENTO` × `Avg(PRECO_MEDIO_MES)` |
+| Coluna — Preço médio anual | `MV_PRECOS_ANUAIS` | `ANO` × `Avg(PRECO_MEDIO_ANO)` |
+| Barras — Produtos com maior preço médio | `MV_PRECOS_MENSAIS` | `PRD_NOME` × `Avg(PRECO_MEDIO_MES)` |
+| Tabela — Resumo anual | `MV_PRECOS_ANUAIS` | `ANO`, `Sum(QTD_COTACOES)`, `Avg/ Min/Max` de preço |
+
+### Conferência visual × banco
+
+Valores exibidos no painel e retornados pelo SQL (mesma sessão do refresh):
+
+| Indicador | Painel | SQL (`DW_NUPPA`) |
+|---|---:|---:|
+| Cotações | 4,94 mil | `4940` |
+| Preço médio | 60,50 | `60,5` |
+| Menor preço | 1,00 | `1` |
+| Maior preço | 724,00 | `724` |
+| Linhas `MV_PRECOS_MENSAIS` | — | `1263` |
+| Linhas `MV_PRECOS_ANUAIS` | — | `158` |
+
+Resumo anual exibido na tabela do painel:
+
+| Ano | Cotações | Preço médio | Menor | Maior |
+|---|---:|---:|---:|---:|
+| 2022 | 1.326 | 53,34 | 1,00 | 200,00 |
+| 2023 | 273 | 50,05 | 3,00 | 140,00 |
+| 2024 | 1.639 | 63,67 | 2,00 | 250,00 |
+| 2025 | 1.702 | 65,52 | 2,00 | 724,00 |
+| **Total** | **4.940** | **58,44** | **1,00** | **724,00** |
+
+Evidências em imagem: `Evidencias_5A_Paulo_dashboard.png` (página completa) e
+`Evidencias_5A_Paulo_tabela.png` (detalhe da tabela).
+
+## 5. Resultado
 
 - OCMT instalado e reconhecido pelo Power BI.
 - Conexão Oracle autenticada com `DW_NUPPA`.

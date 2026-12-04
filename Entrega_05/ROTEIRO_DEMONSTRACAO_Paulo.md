@@ -158,7 +158,7 @@ FETCH FIRST 10 ROWS ONLY;
 
 ## 5. Entrega 05 — Power BI (1,5 min)
 
-1. Abra `Entrega_05/Painel_NUPPA.pbix`.
+1. Abra `Entrega_05/Painel_NUPPA_Paulo.pbix` (a página **Dashboard Paulo (Views Materializadas)** já abre ativa).
 2. Mostre a página **Panorama Geral**:
    - filtros de produto, grupo, categoria e forma de venda;
    - cards de boletins, maior e menor preço;
