@@ -5,7 +5,7 @@
 
 SELECT
     p.prd_nome,
-    b.blt_numero,
+    b.blt_num,
     b.blt_ano,
     b.blt_data_lev,
     co.cot_prc_med,
@@ -23,11 +23,11 @@ SELECT
 
 FROM cotacao co
 JOIN boletim b
-    ON b.blt_id = co.blt_id
+    ON b.blt_id = co.cot_blt_id
 JOIN produto_apresentacao pa
-    ON pa.pap_id = co.pap_id
+    ON pa.pap_id = co.cot_pap_id
 JOIN produto p
-    ON p.prd_id = pa.prd_id
+    ON p.prd_id = pa.pap_prd_id
 
 ORDER BY
     p.prd_nome,
@@ -61,11 +61,11 @@ FROM (
 
     FROM cotacao co
     JOIN boletim b
-        ON b.blt_id = co.blt_id
+        ON b.blt_id = co.cot_blt_id
     JOIN produto_apresentacao pa
-        ON pa.pap_id = co.pap_id
+        ON pa.pap_id = co.cot_pap_id
     JOIN produto p
-        ON p.prd_id = pa.prd_id
+        ON p.prd_id = pa.pap_prd_id
 )
 WHERE ranking = 1;
 /
@@ -86,13 +86,13 @@ FROM (
 
     FROM cotacao co
     JOIN produto_apresentacao pa
-        ON pa.pap_id = co.pap_id
+        ON pa.pap_id = co.cot_pap_id
     JOIN produto p
-        ON p.prd_id = pa.prd_id
+        ON p.prd_id = pa.pap_prd_id
     JOIN categoria c
-        ON c.cat_id = p.cat_id
+        ON c.cat_id = p.prd_cat_id
     JOIN grupo_alimentar g
-        ON g.grp_id = c.grp_id
+        ON g.grp_id = c.cat_grp_id
 )
 WHERE posicao <= 3
 
