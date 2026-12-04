@@ -106,6 +106,27 @@ Abra `Entrega_05/Painel_NUPPA_Paulo.pbix`, conecte em `localhost:1521/XEPDB1`
 com `DW_NUPPA` (driver OCMT) e clique em **Atualizar**. Detalhes em
 [Entrega_05/Dashboard_PowerBI_Paulo.md](Entrega_05/Dashboard_PowerBI_Paulo.md).
 
+## Roteiro de apresentação (navegação pelo GitHub)
+
+A apresentação é o próprio repositório: abra esta página e siga os links na ordem.
+Tempo: 6 a 8 minutos.
+
+| # | Clique em | O que mostrar | O que falar |
+|---|---|---|---|
+| 1 | **README** (esta página) | Visão geral e “Como executar” | “O projeto pega os boletins do NUPPA e vira um banco Oracle com histórico, auditoria e dashboard.” |
+| 2 | [Entrega_01/04.Banco_dados_Nuppa.sql](Entrega_01/04.Banco_dados_Nuppa.sql) | Tabelas, FKs, sequences e triggers | “São 16 tabelas normalizadas; as chaves são geradas por sequence + trigger.” |
+| 3 | [Entrega_02/02.triggers_historiamento.sql](Entrega_02/02.triggers_historiamento.sql) | Triggers `TG_H*` | “Antes de qualquer UPDATE ou DELETE, a linha antiga é copiada para a tabela `H_*`.” |
+| 4 | [Entrega_03/Evidencias_3E_Paulo.md](Entrega_03/Evidencias_3E_Paulo.md) | Resultado do teste 3E | “A exclusão no histórico gerou uma linha por coluna na `AUDITORIA`, com valor antigo, operação e usuário.” |
+| 5 | [Entrega_04/Evidencias_Entrega04_Paulo.md](Entrega_04/Evidencias_Entrega04_Paulo.md) | 5 views + 2 MVs + 6 consultas | “As MVs estão `FRESH`; as consultas retornam de 4 a 4.560 linhas, sem erro.” |
+| 6 | [Entrega_05/Dashboard_PowerBI_Paulo.md](Entrega_05/Dashboard_PowerBI_Paulo.md) | Especificação da página | “O dashboard lê as duas MVs e mostra preço médio por mês, por ano e por produto.” |
+| 7 | [Entrega_05/Evidencias_5A_Paulo.md](Entrega_05/Evidencias_5A_Paulo.md) | Refresh 7/7 + conferência painel × SQL | “As contagens do Power BI batem exatamente com o banco: 4.940 cotações, média 60,50.” |
+| 8 | [Entrega_05/Painel_NUPPA_Paulo.pbix](Entrega_05/Painel_NUPPA_Paulo.pbix) | Baixar e abrir (opcional) | “Se quiserem abrir, a página ‘Dashboard Paulo’ já vem ativa.” |
+| 9 | [Relatório final](Entrega_05/Relatório_Final_Lab_Banco_Dados_Allan_Paulo.pdf) | PDF de 11 páginas | “O relatório tem 8 páginas do grupo e 3 de adendo com as evidências de execução.” |
+
+**Fechamento (30 s):** “Tudo é reproduzível: os scripts estão numerados na ordem de execução, as evidências têm os resultados reais e o dashboard foi atualizado contra o Oracle.”
+
+**Plano B:** se o GitHub não abrir, use os arquivos locais em `Entrega_01` … `Entrega_05`; as evidências em Markdown e os PNGs mostram os mesmos resultados.
+
 ## Organização do repositório
 
 O repositório reúne os scripts SQL referentes à estrutura do banco, ao historiamento, à auditoria e ao Data Warehouse, além dos materiais de documentação do projeto.
