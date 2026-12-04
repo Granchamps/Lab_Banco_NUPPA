@@ -63,6 +63,49 @@ A proposta é transformar os dados históricos dos boletins em informações ace
 - Modelagem relacional e Data Warehouse
 - Microsoft Power BI
 
+## Como executar
+
+### 1. Usuários (como SYS/SYSTEM no PDB `XEPDB1`)
+
+| Usuário | Senha | Papel |
+|---|---|---|
+| `NUPPA` | `senhanuppa` | tabelas, histórico e views |
+| `NUPPA_AUDIT` | `nuppaauditsenha` | tabela `AUDITORIA` (o `NUPPA` não acessa) |
+| `DW_NUPPA` | `dwnuppasenha` | views e views materializadas do dashboard |
+
+Ordem: `Entrega_01/03.Criacao de usuario.sql`, `Entrega_03/01.Usuario_auditoria.sql`,
+`Entrega_04/01_criacao_usuario_dw.sql`.
+
+### 2. Estrutura e carga
+
+Como `NUPPA`:
+
+1. `Entrega_01/04.Banco_dados_Nuppa.sql` (tabelas, sequences e triggers);
+2. `Entrega_02/03.Banco_dados_historiado.sql` + `Entrega_02/02.triggers_historiamento.sql`
+   (tabelas `H_*` e triggers de historização);
+3. carga da planilha `Entrega_01/01.Base_Banco_Dados_Nuppa_normalizada.xlsx`
+   (SQL Developer → importar para as tabelas de domínio e para `BOLETIM`/`COTACAO`).
+
+Como `NUPPA_AUDIT`: `Entrega_03/02.03.04.Tabela_Procedure_auditoria.sql` e
+`Entrega_03/05.Triggers_auditoria.sql` (auditoria coluna a coluna nas tabelas `H_*`).
+
+### 3. Data Warehouse
+
+Como `DW_NUPPA`: `Entrega_04/02_views_dinamicas.sql` e `Entrega_04/03_views_materializadas.sql`.
+
+Atualização das MVs:
+
+```sql
+EXEC DBMS_MVIEW.REFRESH('MV_PRECOS_MENSAIS', 'C');
+EXEC DBMS_MVIEW.REFRESH('MV_PRECOS_ANUAIS', 'C');
+```
+
+### 4. Power BI
+
+Abra `Entrega_05/Painel_NUPPA_Paulo.pbix`, conecte em `localhost:1521/XEPDB1`
+com `DW_NUPPA` (driver OCMT) e clique em **Atualizar**. Detalhes em
+[Entrega_05/Dashboard_PowerBI_Paulo.md](Entrega_05/Dashboard_PowerBI_Paulo.md).
+
 ## Organização do repositório
 
 O repositório reúne os scripts SQL referentes à estrutura do banco, ao historiamento, à auditoria e ao Data Warehouse, além dos materiais de documentação do projeto.
