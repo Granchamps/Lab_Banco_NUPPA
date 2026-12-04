@@ -188,5 +188,5 @@ FETCH FIRST 10 ROWS ONLY;
 
 1. Se o Oracle não subir: abra `services.msc` e inicie `OracleServiceXE` e `OracleOraDB21Home1TNSListener`.
 2. Se o SQL Developer não conectar: confirme **Nome do Serviço** `XEPDB1` (não SID `XE`).
-3. Se o Power BI pedir credenciais: cancele; o modelo já tem os dados importados e o painel abre mesmo sem conexão.
+3. Se o Power BI pedir credenciais: use `DW_NUPPA` / `dwnuppasenha` (já configurado no seu perfil). Se preferir, cancele — o modelo já tem os dados importados e o painel abre mesmo sem conexão.
 4. Se uma consulta falhar: mostre os arquivos de evidência com os resultados já capturados.
